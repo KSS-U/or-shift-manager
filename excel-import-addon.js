@@ -206,23 +206,23 @@ view.dataset.view = "auto";
         throw new Error("엑셀 시트를 찾을 수 없습니다.");
       }
 
-      if (!Array.isArray(data.staff) || data.staff.length !== 6) {
-        throw new Error("앱에 등록된 직원이 6명인지 확인해 주세요.");
-      }
+     if (!Array.isArray(data.staff) || data.staff.length === 0) {
+  throw new Error("등록된 직원이 없습니다.");
+}
 
-      const excelStaff = [];
+const excelStaff = [];
 
-      // 엑셀 C13~C18의 직원 이름 확인
-      for (let r = 12; r <= 17; r++) {
-        const cell = sheet[XLSX.utils.encode_cell({
-          r: r,
-          c: 2
-        })];
+// 엑셀 C13부터 등록된 직원 수만큼 이름 확인
+for (let r = 12; r < 12 + data.staff.length; r++) {
+  const cell = sheet[XLSX.utils.encode_cell({
+    r: r,
+    c: 2
+  })];
 
-        excelStaff.push(
-          String(cell?.v ?? "").trim()
-        );
-      }
+  excelStaff.push(
+    String(cell?.v ?? "").trim()
+  );
+}
 
       const missing = data.staff.filter(name =>
         !excelStaff.includes(String(name).trim())
