@@ -244,7 +244,7 @@ for (let r = 12; r < 12 + data.staff.length; r++) {
       const year = Number(month.slice(0, 4));
       const mon = Number(month.slice(5, 7));
       const days = new Date(year, mon, 0).getDate();
-
+alert("앱 직원 수: " + data.staff.length + "\n" + data.staff.join(", "));
       results = data.staff.map(staffName => {
         const excelRow = excelStaff.indexOf(
           String(staffName).trim()
