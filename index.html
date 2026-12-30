@@ -556,26 +556,37 @@ button:active {
   </nav>
   <section id="calendarView">
     <div class="monthnav"><button id="prevMonth">‹</button><strong id="monthTitle"></strong><button id="nextMonth">›</button></div>
-    <div class="card">
-      <div class="sectionhead"><h2>근무코드 필터</h2><button class="secondary small" id="clearFilters">전체 보기</button></div>
-      <div class="filters" id="filters">    
-      </div>
-      <div class="card">
+   <div class="card">
+  <div class="sectionhead">
+    <h2>근무코드 필터</h2>
+    <button class="secondary small" id="clearFilters">전체 보기</button>
+  </div>
+  <div class="filters" id="filters"></div>
+</div>
+
+<div class="card">
   <div class="sectionhead">
     <h2>직원 필터</h2>
     <button class="secondary small" id="clearStaffFilters">전체 보기</button>
   </div>
   <div class="filters" id="staffFilters"></div>
 </div>
-    </div>
-    <div class="card">
-      <div class="sectionhead"><h2>월간 근무 달력</h2><span class="muted">날짜를 누르면 근무 입력</span></div>
-      <div class="calendar" id="calendar"></div>
-    </div>
-    <div class="card">
-      <div class="sectionhead"><h2 id="dayTitle">선택 날짜</h2><button class="primary small" id="addShift">＋ 근무 입력</button></div>
-      <div id="dayShifts" class="empty">날짜를 선택하면 해당 날짜의 근무가 표시됩니다.</div>
-    </div>
+
+<div class="card">
+  <div class="sectionhead">
+    <h2>월간 근무 달력</h2>
+    <span class="muted">날짜를 누르면 근무 입력</span>
+  </div>
+  <div class="calendar" id="calendar"></div>
+</div>
+
+<div class="card">
+  <div class="sectionhead">
+    <h2 id="dayTitle">선택 날짜</h2>
+    <button class="primary small" id="addShift">＋ 근무 입력</button>
+  </div>
+  <div id="dayShifts" class="empty">날짜를 선택하면 해당 날짜의 근무가 표시됩니다.</div>
+</div>
   </section>
   <section id="tableView" class="hidden">
 <div class="monthnav"><button id="prevTable">‹ 이전 주</button><strong id="tableTitle"></strong><button id="nextTable">다음 주 ›</button></div>
