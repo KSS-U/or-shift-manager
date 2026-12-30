@@ -653,7 +653,7 @@ let data=loadData(),
     current=new Date(),
     selectedDate=iso(new Date()),
     activeCodes=new Set(),
-    activeStaff = new Set();
+    activeStaff = new Set(),
     chosenCode="D",
     weekStart=monday(new Date()),
     editingKey=null;
@@ -754,6 +754,34 @@ document.querySelectorAll(".tabs button").forEach(b=>{
   }, { passive: true });
 })();
 function renderFilters()
+  function renderFilters(){
+  let el=document.getElementById("filters");
+
+  el.innerHTML=CODES.map(c=>
+    `<button class="filter ${activeCodes.has(c)?"on":""}" data-code="${c}">${c}</button>`
+  ).join("");
+
+  el.querySelectorAll("button").forEach(b=>{
+    b.onclick=()=>{
+      let c=b.dataset.code;
+      activeCodes.has(c)?activeCodes.delete(c):activeCodes.add(c);
+      renderFilters();
+      renderCalendar();
+      renderDay();
+    };
+  });
+}
+
+document.getElementById("clearFilters").onclick=()=>{
+  activeCodes.clear();
+  renderFilters();
+  renderCalendar();
+  renderDay();
+};
+
+function shown(code){
+  return activeCodes.size===0||activeCodes.has(code);
+}
 function renderStaffFilters(){
   const el = document.getElementById("staffFilters");
 
@@ -784,8 +812,7 @@ document.getElementById("clearStaffFilters").onclick = () => {
   renderCalendar();
 };
   
-{let el=document.getElementById("filters");el.innerHTML=CODES.map(c=>`<button class="filter ${activeCodes.has(c)?"on":""}" data-code="${c}">${c}</button>`).join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>{let c=b.dataset.code;activeCodes.has(c)?activeCodes.delete(c):activeCodes.add(c);renderFilters();renderCalendar();renderDay()})}
-document.getElementById("clearFilters").onclick=()=>{activeCodes.clear();renderFilters();renderCalendar();renderDay()};
+
 function shown(code){return activeCodes.size===0||activeCodes.has(code)}
 function renderCalendar(){
   renderFilters();
