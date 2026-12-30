@@ -758,21 +758,46 @@ document.querySelectorAll(".tabs button").forEach(b=>{
 
   }, { passive: true });
 })();
-function renderFilters()
-  function renderFilters(){
+
+ 
+function renderFilters(){
   let el=document.getElementById("filters");
 
   el.innerHTML=CODES.map(c=>
     `<button class="filter ${activeCodes.has(c)?"on":""}" data-code="${c}">${c}</button>`
   ).join("");
 
-  el.querySelectorAll("button").forEach(b=>{
+  el.querySelectorAll("[data-code]").forEach(b=>{
     b.onclick=()=>{
       let c=b.dataset.code;
       activeCodes.has(c)?activeCodes.delete(c):activeCodes.add(c);
       renderFilters();
       renderCalendar();
       renderDay();
+    };
+  });
+}
+
+function renderStaffFilters(){
+  const el=document.getElementById("staffFilters");
+
+  el.innerHTML=data.staff.map(name=>`
+    <button class="filter ${activeStaff.has(name)?"on":""}"
+      data-staff="${esc(name)}">${esc(name)}</button>
+  `).join("");
+
+  el.querySelectorAll("[data-staff]").forEach(b=>{
+    b.onclick=()=>{
+      const name=b.dataset.staff;
+
+      if(activeStaff.has(name)){
+        activeStaff.delete(name);
+      }else{
+        activeStaff.add(name);
+      }
+
+      renderStaffFilters();
+      renderCalendar();
     };
   });
 }
@@ -790,35 +815,8 @@ document.getElementById("clearFilters").onclick=()=>{
 function shown(code){
   return activeCodes.size===0||activeCodes.has(code);
 }
-function renderStaffFilters(){
-  const el = document.getElementById("staffFilters");
-
-  el.innerHTML = data.staff.map(name => `
-    <button class="filter ${activeStaff.has(name) ? "on" : ""}"
-      data-staff="${esc(name)}">${esc(name)}</button>
-  `).join("");
-
-  el.querySelectorAll("[data-staff]").forEach(b => {
-    b.onclick = () => {
-      const name = b.dataset.staff;
-
-      if(activeStaff.has(name)){
-        activeStaff.delete(name);
-      }else{
-        activeStaff.add(name);
-      }
-
-      renderStaffFilters();
-      renderCalendar();
-    };
-  });
-}
-
-
-  
-
-function shown(code){return activeCodes.size===0||activeCodes.has(code)}
-function renderCalendar(){
+ 
+  function renderCalendar(){
   renderFilters();
 renderStaffFilters();
   window.holidays = new Set([
