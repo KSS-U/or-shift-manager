@@ -560,6 +560,7 @@ button:active {
   <div class="sectionhead">
     <h2>근무코드 필터</h2>
     <button class="secondary small" id="clearFilters">전체 보기</button>
+ <button class="secondary small" id="clearMonthShifts">이번 달 근무 전체 삭제</button>
   </div>
 
   <div class="filters" id="filters"></div>
@@ -810,6 +811,34 @@ document.getElementById("clearFilters").onclick=()=>{
   renderStaffFilters();
   renderCalendar();
   renderDay();
+};
+
+  document.getElementById("clearMonthShifts").onclick=()=>{
+  const yearMonth = iso(current).slice(0,7);
+
+  const count = Object.keys(data.shifts)
+    .filter(key => key.startsWith(yearMonth + "-"))
+    .length;
+
+  if(count === 0){
+    alert("이번 달에 삭제할 근무가 없습니다.");
+    return;
+  }
+
+  if(!confirm(`${yearMonth} 근무 ${count}건을 모두 삭제할까요?\n삭제 후에는 복구할 수 없습니다.`)){
+    return;
+  }
+
+  Object.keys(data.shifts).forEach(key=>{
+    if(key.startsWith(yearMonth + "-")){
+      delete data.shifts[key];
+    }
+  });
+
+  save();
+  renderAll();
+
+  alert(`${yearMonth} 근무가 모두 삭제되었습니다.`);
 };
 
 function shown(code){
