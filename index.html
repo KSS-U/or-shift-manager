@@ -561,14 +561,8 @@ button:active {
     <h2>근무코드 필터</h2>
     <button class="secondary small" id="clearFilters">전체 보기</button>
   </div>
-  <div class="filters" id="filters"></div>
-</div>
 
-<div class="card">
-  <div class="sectionhead">
-    <h2>직원 필터</h2>
-    <button class="secondary small" id="clearStaffFilters">전체 보기</button>
-  </div>
+  <div class="filters" id="filters"></div>
   <div class="filters" id="staffFilters"></div>
 </div>
 
@@ -785,7 +779,10 @@ function renderFilters()
 
 document.getElementById("clearFilters").onclick=()=>{
   activeCodes.clear();
+  activeStaff.clear();
+
   renderFilters();
+  renderStaffFilters();
   renderCalendar();
   renderDay();
 };
@@ -817,11 +814,7 @@ function renderStaffFilters(){
   });
 }
 
-document.getElementById("clearStaffFilters").onclick = () => {
-  activeStaff.clear();
-  renderStaffFilters();
-  renderCalendar();
-};
+
   
 
 function shown(code){return activeCodes.size===0||activeCodes.has(code)}
