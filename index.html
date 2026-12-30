@@ -560,6 +560,13 @@ button:active {
       <div class="sectionhead"><h2>근무코드 필터</h2><button class="secondary small" id="clearFilters">전체 보기</button></div>
       <div class="filters" id="filters">    
       </div>
+      <div class="card">
+  <div class="sectionhead">
+    <h2>직원 필터</h2>
+    <button class="secondary small" id="clearStaffFilters">전체 보기</button>
+  </div>
+  <div class="filters" id="staffFilters"></div>
+</div>
     </div>
     <div class="card">
       <div class="sectionhead"><h2>월간 근무 달력</h2><span class="muted">날짜를 누르면 근무 입력</span></div>
@@ -646,6 +653,7 @@ let data=loadData(),
     current=new Date(),
     selectedDate=iso(new Date()),
     activeCodes=new Set(),
+  let activeStaff = new Set();
     chosenCode="D",
     weekStart=monday(new Date()),
     editingKey=null;
@@ -745,12 +753,43 @@ document.querySelectorAll(".tabs button").forEach(b=>{
 
   }, { passive: true });
 })();
-function renderFilters(){let el=document.getElementById("filters");el.innerHTML=CODES.map(c=>`<button class="filter ${activeCodes.has(c)?"on":""}" data-code="${c}">${c}</button>`).join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>{let c=b.dataset.code;activeCodes.has(c)?activeCodes.delete(c):activeCodes.add(c);renderFilters();renderCalendar();renderDay()})}
+function renderFilters()
+function renderStaffFilters(){
+  const el = document.getElementById("staffFilters");
+
+  el.innerHTML = data.staff.map(name => `
+    <button class="filter ${activeStaff.has(name) ? "on" : ""}"
+      data-staff="${esc(name)}">${esc(name)}</button>
+  `).join("");
+
+  el.querySelectorAll("[data-staff]").forEach(b => {
+    b.onclick = () => {
+      const name = b.dataset.staff;
+
+      if(activeStaff.has(name)){
+        activeStaff.delete(name);
+      }else{
+        activeStaff.add(name);
+      }
+
+      renderStaffFilters();
+      renderCalendar();
+    };
+  });
+}
+
+document.getElementById("clearStaffFilters").onclick = () => {
+  activeStaff.clear();
+  renderStaffFilters();
+  renderCalendar();
+};
+  
+{let el=document.getElementById("filters");el.innerHTML=CODES.map(c=>`<button class="filter ${activeCodes.has(c)?"on":""}" data-code="${c}">${c}</button>`).join("");el.querySelectorAll("button").forEach(b=>b.onclick=()=>{let c=b.dataset.code;activeCodes.has(c)?activeCodes.delete(c):activeCodes.add(c);renderFilters();renderCalendar();renderDay()})}
 document.getElementById("clearFilters").onclick=()=>{activeCodes.clear();renderFilters();renderCalendar();renderDay()};
 function shown(code){return activeCodes.size===0||activeCodes.has(code)}
 function renderCalendar(){
   renderFilters();
-
+renderStaffFilters();
   window.holidays = new Set([
     "2026-01-01",
     "2026-02-16","2026-02-17","2026-02-18",
@@ -794,6 +833,8 @@ let html=["일","월","화","수","목","금","토"]
 
 let list=entries(date)
   .filter(x=>{
+    if(activeStaff.size>0 && !activeStaff.has(x.name)) return false;
+
     if(activeCodes.size>0) return activeCodes.has(x.code);
 
     if(weekday===0 || weekday===6){
